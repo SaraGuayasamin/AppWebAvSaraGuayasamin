@@ -1,0 +1,22 @@
+{
+  "name": "labwebav-websocketchat-v3",
+  "version": "3.0.0",
+  "description": "WebSocket Chat v3 - Firebase Auth, Firestore, JWT, validacion de origen y .env",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Sara Guayasamin",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "firebase-admin": "^14.5.1",
+    "jsonwebtoken": "^9.0.3",
+    "ws": "^8.23.0"
+  }
+}

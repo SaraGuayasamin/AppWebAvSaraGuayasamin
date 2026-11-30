@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Guayasamin.Sara_NLAYER/">
+    <Project Path="EntityLayer.GuayasaminSara/EntityLayer.GuayasaminSara.csproj" Id="5c3f36d7-8f2f-43d0-aa87-1e791e7efec8" />
+    <Project Path="DAL.GuayasaminSara/DAL.GuayasaminSara.csproj" Id="72c68a88-c4f4-4f12-9caa-b827613eec4e" />
+    <Project Path="BLL.GuayasaminSara/BLL.GuayasaminSara.csproj" Id="fda419c1-1395-478f-a6d9-67ddc98d89a0" />
+    <Project Path="WebGuayasaminSara/WebGuayasaminSara.csproj" Id="6b4c4315-a55a-4f2a-a56c-9988a7ed5050" />
+  </Folder>
+</Solution>

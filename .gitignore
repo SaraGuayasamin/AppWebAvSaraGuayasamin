@@ -6,3 +6,10 @@
 bin/
 obj/
 packages/
+
+# Node
+node_modules/
+
+# Secretos
+.env
+serviceAccountKey.json

@@ -1,0 +1,336 @@
+/* ===== Paleta con variables CSS ===== */
+:root,
+:root[data-theme="light"] {
+    --color-fondo: #e9eef3;
+    --color-fondo-chat: #f5f7fa;
+    --color-superficie: #ffffff;
+    --color-borde: #d6dde5;
+    --color-texto: #1b2430;
+    --color-texto-suave: #5f6b7a;
+    --color-primario: #0b5cad;
+    --color-primario-texto: #ffffff;
+    --color-burbuja-propia: #d3ecff;
+    --color-burbuja-ajena: #ffffff;
+    --color-autor: #0b5cad;
+    --color-sistema: #e3e8ee;
+    --color-ok: #1f8a4c;
+    --color-alerta: #c27c0e;
+    --color-error: #c4312b;
+    --sombra: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+
+:root[data-theme="dark"] {
+    --color-fondo: #0d1117;
+    --color-fondo-chat: #121820;
+    --color-superficie: #1a222c;
+    --color-borde: #2c3846;
+    --color-texto: #e6edf3;
+    --color-texto-suave: #8b98a8;
+    --color-primario: #4fa3f7;
+    --color-primario-texto: #0d1117;
+    --color-burbuja-propia: #1d4f7c;
+    --color-burbuja-ajena: #232d39;
+    --color-autor: #7cc0ff;
+    --color-sistema: #1f2832;
+    --color-ok: #3fb96f;
+    --color-alerta: #e0a33a;
+    --color-error: #f07167;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app {
+    display: flex;
+    flex-direction: column;
+    max-width: 880px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--color-fondo-chat);
+    border-left: 1px solid var(--color-borde);
+    border-right: 1px solid var(--color-borde);
+}
+
+/* ===== Barra superior ===== */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.topbar__title { margin: 0; font-size: 18px; }
+
+.topbar__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--color-texto-suave);
+}
+
+.topbar__actions { display: flex; align-items: center; gap: 8px; }
+
+.status { display: inline-flex; align-items: center; gap: 6px; }
+
+.status__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-texto-suave);
+}
+
+.status[data-state="connected"] .status__dot { background: var(--color-ok); }
+.status[data-state="connected"] { color: var(--color-ok); }
+.status[data-state="disconnected"] .status__dot { background: var(--color-error); }
+.status[data-state="disconnected"] { color: var(--color-error); }
+.status[data-state="reconnecting"] .status__dot,
+.status[data-state="connecting"] .status__dot {
+    background: var(--color-alerta);
+    animation: pulso 1s ease-in-out infinite;
+}
+.status[data-state="reconnecting"],
+.status[data-state="connecting"] { color: var(--color-alerta); }
+
+@keyframes pulso { 50% { opacity: 0.3; } }
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--color-borde);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-texto);
+}
+
+.icon-btn:hover { background: var(--color-sistema); }
+
+.icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Muestra la luna en modo claro y el sol en modo oscuro */
+:root[data-theme="light"] .icon--sun,
+:root[data-theme="dark"] .icon--moon { display: none; }
+
+.text-btn {
+    padding: 8px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-texto);
+}
+
+.text-btn:hover { background: var(--color-sistema); }
+
+/* ===== Pantalla de ingreso ===== */
+.join {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.join__card {
+    width: 100%;
+    max-width: 360px;
+    padding: 24px;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+.join__title { margin: 0 0 4px; font-size: 22px; }
+.join__text { margin: 0 0 16px; color: var(--color-texto-suave); }
+.join__label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+
+.field {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--color-texto);
+    background: var(--color-fondo-chat);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    outline: none;
+}
+
+.field:focus { border-color: var(--color-primario); }
+
+.form-error {
+    min-height: 18px;
+    margin: 6px 0 10px;
+    font-size: 13px;
+    color: var(--color-error);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-primario);
+    color: var(--color-primario-texto);
+    font-weight: 600;
+}
+
+.primary-btn:hover { filter: brightness(1.08); }
+
+/* ===== Chat ===== */
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.msg {
+    max-width: 75%;
+    padding: 7px 10px 5px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    overflow-wrap: anywhere;
+}
+
+/* Mensajes recibidos: izquierda, con el nombre del remitente */
+.msg--ajeno {
+    align-self: flex-start;
+    background: var(--color-burbuja-ajena);
+    border-top-left-radius: 4px;
+}
+
+/* Mensajes enviados: derecha (estilo WhatsApp) */
+.msg--propio {
+    align-self: flex-end;
+    background: var(--color-burbuja-propia);
+    border-top-right-radius: 4px;
+}
+
+.msg__autor {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-autor);
+}
+
+.msg__texto { margin: 0; white-space: pre-wrap; line-height: 1.35; }
+
+.msg__hora {
+    display: block;
+    margin-top: 2px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--color-texto-suave);
+}
+
+/* Avisos del sistema: "X se unió / salió" */
+.aviso {
+    align-self: center;
+    max-width: 90%;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-sistema);
+    color: var(--color-texto-suave);
+    font-size: 12px;
+    text-align: center;
+}
+
+.aviso--error { color: var(--color-error); }
+
+.typing {
+    min-height: 22px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--color-texto-suave);
+}
+
+.composer {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px 0;
+}
+
+.composer__input { flex: 1; border-radius: 999px; padding: 11px 16px; }
+
+.send-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-primario);
+    color: var(--color-primario-texto);
+}
+
+.send-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.composer__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 20px 10px;
+    font-size: 12px;
+}
+
+.composer__hint { margin: 0; color: var(--color-error); }
+.char-counter { color: var(--color-texto-suave); white-space: nowrap; }
+.char-counter--excedido { color: var(--color-error); font-weight: 700; }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .app { border: 0; }
+    .topbar { padding: 8px 12px; }
+    .topbar__title { font-size: 16px; }
+    .messages { padding: 12px 10px; }
+    .msg { max-width: 85%; }
+    .composer { padding: 6px 8px 0; }
+    .composer__footer { padding: 4px 14px 8px; }
+}
