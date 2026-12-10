@@ -10,7 +10,7 @@
 <body>
     <form runat="server">
         <nav class="navbar">
-            <a class="brand" runat="server" href="~/">PoliMusic SaraGuayasamin</a>
+            <a class="brand" runat="server" href="~/">PoliMusic SaraGuayasamin </a>
             <ul>
                 <li><a runat="server" href="~/">Home</a></li>
                 <li><a runat="server" href="~/Song.aspx">Song</a></li>

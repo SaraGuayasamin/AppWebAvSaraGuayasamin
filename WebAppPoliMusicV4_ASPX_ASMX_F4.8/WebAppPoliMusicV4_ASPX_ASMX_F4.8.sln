@@ -1,11 +1,12 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebServicePoliMusicV4", "WebServicePoliMusicV4\WebServicePoliMusicV4.csproj", "{FAC9D371-2427-409E-A58E-25EADF1FB814}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAppPoliMusicV4", "WebAppPoliMusicV4\WebAppPoliMusicV4.csproj", "{6B2F1C3E-8A4D-4F5E-9B7A-2C1D3E4F5A60}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiPoliMusicRestXMLV4", "WebApiPoliMusicRestXMLV4\WebApiPoliMusicRestXMLV4.csproj", "{EDC58C8D-A5CE-435A-843B-C2F04D33D149}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,8 +22,15 @@ Global
 		{6B2F1C3E-8A4D-4F5E-9B7A-2C1D3E4F5A60}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B2F1C3E-8A4D-4F5E-9B7A-2C1D3E4F5A60}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6B2F1C3E-8A4D-4F5E-9B7A-2C1D3E4F5A60}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDC58C8D-A5CE-435A-843B-C2F04D33D149}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDC58C8D-A5CE-435A-843B-C2F04D33D149}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDC58C8D-A5CE-435A-843B-C2F04D33D149}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDC58C8D-A5CE-435A-843B-C2F04D33D149}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {700700D2-8456-4565-B45D-D8B7D6EF3731}
 	EndGlobalSection
 EndGlobal

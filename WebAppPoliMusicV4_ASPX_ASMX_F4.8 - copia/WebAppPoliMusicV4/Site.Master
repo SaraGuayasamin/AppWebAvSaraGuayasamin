@@ -1,0 +1,30 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="WebAppPoliMusicV4.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - PoliMusic SaraGuayasamin</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body>
+    <form runat="server">
+        <nav class="navbar">
+            <a class="brand" runat="server" href="~/">PoliMusic SaraGuayasamin</a>
+            <ul>
+                <li><a runat="server" href="~/">Home</a></li>
+                <li><a runat="server" href="~/Song.aspx">Song</a></li>
+                <li><a runat="server" href="~/About.aspx">About</a></li>
+                <li><a runat="server" href="~/Contact.aspx">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - PoliMusic SaraGuayasamin</p>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
